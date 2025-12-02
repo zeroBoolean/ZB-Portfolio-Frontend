@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------
+   THEME TOKENS — Always Dark Mode
+---------------------------------------------------- */
+@theme {
+  /* Brand */
+  --color-brand: #091D20;
+
+  /* Surfaces 
+  bg-(--color-bg) 
+  bg-(--color-surface)/70
+  bg-(--color-card) 
+  border-(--color-border)
+  */
+  --color-bg: #091D20;
+  --color-surface: #0E2A2D;
+  --color-card: #0F3236;
+  --color-border: #1E4A4E;
+
+  /* Text  
+  text-slate-200 
+  text-(--color-text-muted)
+  */
+  --color-text: #D8E7E8;
+  --color-text-muted: #9BB3B5;
+
+  /* Buttons
+  hover:bg-(--color-btn-bg-hover)
+  text-(--color-btn-text)
+  bg-(--color-btn-bg)
+  */
+  --color-btn-bg: #0F3236;
+  --color-btn-bg-hover: #134044;
+  --color-btn-text: #D8E7E8;
+
+  /* Inputs  
+  border-(--color-input-border)
+  */
+  --color-input-bg: #0F3236;
+  --color-input-text: #D8E7E8;
+  --color-input-border: #1E4A4E;
+}
+
+/* ----------------------------------------------------
+   BASE STYLES — Always Dark
+---------------------------------------------------- */
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  font-family: system-ui, sans-serif;
+}
+
+/* ----------------------------------------------------
+   BACKGROUND ANIMATION (Prisma-style subtle glow)
+---------------------------------------------------- */
+.bg-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-animated::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle,
+      rgba(13, 66, 70, 0.35),
+      transparent 70%);
+  top: -200px;
+  left: -150px;
+  animation: bgGlow 12s infinite alternate ease-in-out;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+@keyframes bgGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(100px, 80px) scale(1.2);
+  }
+}
+
+/* ----------------------------------------------------
+   BUTTONS
+---------------------------------------------------- */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all;
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn:hover {
+  background: var(--color-btn-bg-hover);
+}
+
+/* ----------------------------------------------------
+   INPUTS
+---------------------------------------------------- */
+.input {
+  @apply px-4 py-2 rounded-lg border transition-all;
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  border-color: var(--color-input-border);
+}
+
+.input:focus {
+  @apply outline-none ring-2;
+  --tw-ring-color: var(--color-brand);
+}
+
+/* ----------------------------------------------------
+   CARDS & SURFACES
+---------------------------------------------------- */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  @apply rounded-xl p-6 shadow-lg transition-all;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------
+   SCROLLBAR
+---------------------------------------------------- */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 120, 122, 0.4) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 120, 122, 0.4);
+    border-radius: 3px;
+  }
+}
+
+/* ----------------------------------------------------
+   TEXT WRAPPING
+---------------------------------------------------- */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ----------------------------------------------------
+   EXTRA ANIMATIONS
+---------------------------------------------------- */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up .35s ease-out forwards;
+}
