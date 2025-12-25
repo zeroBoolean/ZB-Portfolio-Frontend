@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
         hostname: "es.cloudinary.com", // Your current hostname
         pathname: "/**", // Allow any path
       },
+      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
 };

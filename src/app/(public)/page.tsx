@@ -1,13 +1,14 @@
-import Header from "@/components/public/Header";
-import Hero from "@/components/public/Hero";
-import ProjectSection from "@/components/public/ProjectSection";
 
-export default function HomePage() {
+import HomePage from "./home/page";
+
+export default function MainLandingPage() {
   return (
     <>
-      <Header />
-      <Hero />
-      <ProjectSection />
+      {/* 
+      <Hero /> */}
+      {/* <Header /> */}
+      <HomePage />
+      {/* <ProjectSection /> */}
       {/* <About />
       <Services />
       <Projects />

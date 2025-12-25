@@ -2,6 +2,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/public/Header";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -32,7 +33,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body
+        className={` ${inter.className} bg-white text-slate-900 dark:bg-[#070A12] dark:text-white `}
+      >
+        {" "}
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

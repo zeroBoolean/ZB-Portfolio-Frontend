@@ -1,105 +1,47 @@
-"use client";
-
-import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import ThemeToggle from "../shared/ThemeToggle";
 
-const navigation = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#projects" },
-  { name: "Blogs", href: "#blogs" },
-  { name: "Team", href: "#team" },
-  { name: "Contact", href: "#contact" },
-];
-
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
-  };
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/90 dark:bg-[var(--color-dark-card)]/90 backdrop-blur-md shadow-lg"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="container-custom">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="text-2xl font-bold text-[var(--color-primary-500)] hover:text-[var(--color-primary-600)] transition-colors"
-          >
-            ZB Portfolio
-          </Link>
-
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navigation.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => scrollToSection(item.href)}
-                className="text-[var(--color-primary-600)] dark:text-gray-300 
-                  hover:text-[var(--color-primary-500)] dark:hover:text-[var(--color-primary-400)]
-                  font-medium transition-colors"
-              >
-                {item.name}
-              </button>
-            ))}
-            <ThemeToggle />
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/70 backdrop-blur dark:border-white/10 dark:bg-[#070A12]/60">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <Link href="/" className="flex items-center gap-2">
+          <div className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+            <div className="h-4 w-4 rounded-md bg-gradient-to-r from-fuchsia-600 via-violet-600 to-sky-600" />
           </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-4 lg:hidden">
-            <ThemeToggle />
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-gray-700 dark:text-gray-300 hover:text-[var(--color-primary-500)] transition-colors"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-gray-200 dark:border-[var(--color-dark-border)]">
-            <div className="flex flex-col space-y-4">
-              {navigation.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href)}
-                  className="text-left px-4 py-2 
-                    text-gray-700 dark:text-gray-300 
-                    hover:text-[var(--color-primary-500)] dark:hover:text-[var(--color-primary-400)]
-                    font-medium transition-colors"
-                >
-                  {item.name}
-                </button>
-              ))}
+          <div className="leading-tight">
+            <div className="text-sm font-semibold">Nova Web Studio</div>
+            <div className="text-xs text-slate-500 dark:text-white/60">
+              Design · Next.js · Growth
             </div>
           </div>
-        )}
-      </nav>
+        </Link>
+
+        <nav className="hidden items-center gap-6 text-sm text-slate-600 md:flex dark:text-white/70">
+          <a className="hover:text-slate-900 dark:hover:text-white" href="#services">Services</a>
+          <a className="hover:text-slate-900 dark:hover:text-white" href="#work">Work</a>
+          <a className="hover:text-slate-900 dark:hover:text-white" href="#process">Process</a>
+          <a className="hover:text-slate-900 dark:hover:text-white" href="#faq">FAQ</a>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Link
+            href="#contact"
+            className="hidden rounded-xl border border-slate-200 bg-white/70 px-4 py-2 text-sm text-slate-700 shadow-sm hover:bg-white md:inline-flex
+                       dark:border-white/15 dark:bg-white/5 dark:text-white/90 dark:hover:bg-white/10"
+          >
+            Book a call
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800
+                       dark:bg-white dark:text-[#0B0F17] dark:hover:bg-white/90"
+          >
+            Get a quote
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }

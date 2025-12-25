@@ -1,4 +1,52 @@
 @import "tailwindcss";
+/* Make `dark:` respond to <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+@keyframes borderSpin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Animated “moving light” border ring */
+.shine-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.shine-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 180deg,
+    rgba(168, 85, 247, 0.0),
+    rgba(168, 85, 247, 0.55),
+    rgba(14, 165, 233, 0.55),
+    rgba(236, 72, 153, 0.55),
+    rgba(168, 85, 247, 0.0)
+  );
+  animation: borderSpin 4.5s linear infinite;
+  opacity: 0;
+}
+
+/* Show border light on hover only */
+.shine-card:hover::before {
+  opacity: 1;
+}
+
+/* Mask so the gradient only appears as a thin border */
+.shine-card::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: inherit;
+  z-index: 0;
+}
 
 /* ----------------------------------------------------
    THEME TOKENS — Always Dark Mode
@@ -13,7 +61,8 @@
   bg-(--color-card) 
   border-(--color-border)
   */
-  --color-bg: #091D20;
+  /* --color-bg: #091D20; সুমুর প্রিয় teal */
+  --color-bg: #ffffff; 
   --color-surface: #0E2A2D;
   --color-card: #0F3236;
   --color-border: #1E4A4E;

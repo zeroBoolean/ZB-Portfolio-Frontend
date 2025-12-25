@@ -1,5 +1,5 @@
-import Footer from "@/components/public/Footer";
 import Header from "@/components/public/Header";
+import Footer from "@/components/shared/Footer/Footer";
 
 export default function PublicLayout({
   children,
@@ -9,7 +9,7 @@ export default function PublicLayout({
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="overflow-hidden">{children}</main>
       <Footer />
     </div>
   );
